@@ -1,6 +1,7 @@
-import useComments from "@/hooks/useComments";
-import useCurrentuser from "@/hooks/useCurrentuser";
 import { createContext, Dispatch, SetStateAction, ReactNode, useRef, RefObject } from "react";
+
+import { useState } from 'react';
+import data from '../public/data.json';
 
 type UserProfile = {
     image: { png: string; webp: string };
@@ -44,9 +45,9 @@ export const DataContext = createContext<DataContextType | undefined>(undefined)
 
 export const DataContextProvider = ({ children }: { children: ReactNode }) => {
 
-    const { useCurrentuserProfile, setUseCurrentuserProfile } = useCurrentuser();
-    const { Allcomments, setAllcomments } = useComments();
-    const commentCount = useRef(100);
+    const [useCurrentuserProfile, setUseCurrentuserProfile] = useState(data.currentUser);
+    const [Allcomments, setAllcomments] = useState(data.comments);;
+    const commentCount = useRef(data.totalComments);
 
     return (
         <DataContext.Provider value={{ commentCount, useCurrentuserProfile, setUseCurrentuserProfile, Allcomments, setAllcomments }}>

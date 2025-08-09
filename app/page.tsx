@@ -9,12 +9,11 @@ export default function Home() {
 
   return (
     <DataContextProvider>
-      <div className="flex flex-col items-center justify-center max-w-3xl mx-auto">
+      <div className="mt-24 mx-8 md:mx-auto md:w-1/2 max-sm:mx-4  mb-8">
         {/* new comment UI */}
         <NewCommentBox />
         {/* present all comments */}
         <DisplayComments />
-
       </div>
     </DataContextProvider>
   );
