@@ -1,6 +1,5 @@
 "use client";
 
-import useComments from "@/hooks/useComments";
 import { DataContext } from "@/providers/dataContext";
 import React, { useContext } from "react";
 import CommentContainer from "./commentContainer";

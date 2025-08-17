@@ -56,7 +56,7 @@ const NewCommentBox = () => {
         </div>
       </section >
       <hr className='my-4  border-t-2 border-gray-200 rounded-md' />
-      <div className='grid grid-cols-[auto_1fr] gap-x-4 gap-2 mb-10'>
+      <div className='grid grid-cols-[auto_1fr] gap-x-4 gap-2 mb-4'>
         <Image
           src={useCurrentuserProfile.image.png}
           alt='userImage'
@@ -68,11 +68,11 @@ const NewCommentBox = () => {
           value={newComment}
           onChange={(e) => setNewComment(e.target.value)}
           placeholder="Write a comment..."
-          className='flex min-h-[80px] w-full rounded-md border-input bg-background px-3 py-2 text-base ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 text-gray-800 border-2 border-gray-300 bg-white/50 placeholder:text-gray-400 placeholder:font-medium focus-visible:border-gray-400 focus-visible:ring-0 focus-visible:ring-offset-0'
+          className='max-h-60 flex min-h-[80px] w-full rounded-md border-input bg-background px-3 py-2 text-base ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 text-gray-800 border-2 border-gray-300 bg-white/50 placeholder:text-gray-400 placeholder:font-medium focus-visible:border-gray-400 focus-visible:ring-0 focus-visible:ring-offset-0'
         />
         <button
           onClick={addNewComment}
-          className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-secondary text-secondary-foreground hover:bg-secondary/80 col-start-2 bg-gray-100 hover:bg-gray-200 active:bg-gray-300 sm:text-lg sm:px-10 sm:py-4  text-gray-700 font-medium tracking-wide"
+          className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-secondary text-secondary-foreground hover:bg-secondary/80 col-start-2 bg-gray-100 hover:bg-gray-200 active:bg-gray-300 sm:text-lg sm:px-10 py-4  text-gray-700 font-medium tracking-wide"
         >
           Post
         </button>
