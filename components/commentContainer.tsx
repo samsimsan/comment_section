@@ -34,9 +34,10 @@ const CommentContainer = ({ comment, reply }: CommentContainerProps) => {
     setReplyClicked(true);
   };
 
-  const handleCreateReply = () => {
-    if (newReply.trim() === "") {
+  const handleCreateReply = (cancelReply: boolean) => {
+    if (newReply.trim() === "" || cancelReply) {
       setReplyClicked(false); // Close the reply input after submission
+      setNewReply("");
       return
     };
 
@@ -95,7 +96,7 @@ const CommentContainer = ({ comment, reply }: CommentContainerProps) => {
           {comment.content}
         </p>
 
-        
+
         <div className="text-sm font-medium text-gray-500 flex col-start-2 items-center">
           <p className="p-0 text-gray-500 hover:text-slate-600 active:text-slate-800" onClick={handleReplyClick}>Reply</p>
           <Dot className="text-gray-500 h-4 w-4" />
@@ -116,7 +117,7 @@ const CommentContainer = ({ comment, reply }: CommentContainerProps) => {
           Reply
         </button> */}
       </div>
-      {replyClicked && (<ReplyInputContainer input={newReply} setInput={setNewReply} isReply={reply} submitReply={() => handleCreateReply()} />)}
+      {replyClicked && (<ReplyInputContainer input={newReply} setInput={setNewReply} isReply={reply} submitReply={(cancelreply) => handleCreateReply(cancelreply)} />)}
     </>
   )
 }
